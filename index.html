@@ -798,8 +798,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1797435822"></script>
-<script src="catalog.js?v=1797435822"></script>
+<script src="config.js?v=1797436078"></script>
+<script src="catalog.js?v=1797436078"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -944,7 +944,7 @@ function renderTotals(){if(!$("#grand"))return;const sub=bag.reduce((a,l)=>a+byI
   $("#cityWrap").style.display=$("#addrWrap").style.display=d.pickup?"none":""}
 function renderBag(){
   if(typeof syncDate==="function")syncDate();
-$("#fCity").insertAdjacentHTML("beforeend",CITIES.map(c=>`<option value="${c[0]}">${c[0]} — ${fmt(c[1])}</option>`).join(""));
+$("#fCity").insertAdjacentHTML("beforeend",CITIES.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join(""));
 $("#fCity").addEventListener("change",()=>{$("#err").textContent="";renderTotals()});$("#fTime").addEventListener("change",renderTotals);renderTotals();
   const pre=bag.some(l=>byId[l.id]&&byId[l.id].preorder),st=document.getElementById("sameTxt");
   if(st)st.innerHTML=pre?"<b>Your bag includes a pre-order cake.</b> Cakes need at least 24 hours’ notice, so the earliest delivery date is tomorrow.":"<b>Same-day delivery</b> — order today, delivered today.";
