@@ -796,8 +796,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1797436253"></script>
-<script src="catalog.js?v=1797436253"></script>
+<script src="config.js?v=1797436517"></script>
+<script src="catalog.js?v=1797436517"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -933,7 +933,7 @@ function addToBag(id,vi,q){
   const bb=$("#bagBtn"); bb.classList.remove("bump"); void bb.offsetWidth; bb.classList.add("bump");
   if(!p.cat.includes("addons")&&!hasBalloons()&&!upsellShown){upsellShown=true;setTimeout(openUpsell,650);}
 }
-const CITIES=[["Sour", 3], ["3amriyye", 10], ["Abbasieh", 7], ["Abo Al Aswad", 15], ["Ain B3al", 6], ["Aiteet", 8], ["Ansar", 20], ["Ansariyyeh", 20], ["Batolay", 8], ["Bazourieh", 6], ["Bedyas", 9], ["Borghliyye", 7], ["Borj Al Chemali", 6], ["Borj Rahhal", 8], ["Bus", 5], ["Der Anoun Al Naher", 9], ["Der Anoun Ras Al Ain", 6], ["Ezzeieh", 6], ["Hallousieh", 12], ["Hanaway", 8], ["Haris", 20], ["Hinniyih", 10], ["Housh", 5], ["Isma3iyyeh", 8], ["Jinnata", 10], ["Jwaya", 12], ["Kadmous", 8], ["Kafra", 15], ["Knayseh", 7], ["Ma3rakeh", 9], ["Ma3roub", 12], ["Mafra2 Ma3raki", 5], ["Masaken", 5], ["Matariah", 10], ["Qana", 8], ["Qasmiyyeh", 10], ["Qolailah", 9], ["Rashidieh", 4], ["Rmadieh", 8], ["Saida", 30], ["Sak Sakiyi", 20], ["Sarafand", 20], ["Seddiqine", 10], ["Sh3ayteyyeh", 7], ["Shabriha", 5], ["Sharnay", 7], ["Shhabeyyeh", 14], ["Srifa", 16], ["Ter Debba", 8], ["Tibnin", 16], ["Toura", 8], ["Wadi jilo", 8], ["Zrarieh", 16]];
+const CITIES=[["Sour", 3], ["3amriyye", 10], ["Abbasieh", 7], ["Abo Al Aswad", 15], ["Ain B3al", 6], ["Aiteet", 8], ["Ansar", 20], ["Ansariyyeh", 20], ["Beirut", 60], ["Batolay", 8], ["Bazourieh", 6], ["Bedyas", 9], ["Borghliyye", 7], ["Borj Al Chemali", 6], ["Borj Rahhal", 8], ["Bus", 5], ["Der Anoun Al Naher", 9], ["Der Anoun Ras Al Ain", 6], ["Ezzeieh", 6], ["Hallousieh", 12], ["Hanaway", 8], ["Haris", 20], ["Hinniyih", 10], ["Housh", 5], ["Isma3iyyeh", 8], ["Jinnata", 10], ["Jwaya", 12], ["Kadmous", 8], ["Kafra", 15], ["Knayseh", 7], ["Ma3rakeh", 9], ["Ma3roub", 12], ["Mafra2 Ma3raki", 5], ["Masaken", 5], ["Matariah", 10], ["Qana", 8], ["Qasmiyyeh", 10], ["Qolailah", 9], ["Rashidieh", 4], ["Rmadieh", 8], ["Saida", 30], ["Sak Sakiyi", 20], ["Sarafand", 20], ["Seddiqine", 10], ["Sh3ayteyyeh", 7], ["Shabriha", 5], ["Sharnay", 7], ["Shhabeyyeh", 14], ["Srifa", 16], ["Ter Debba", 8], ["Tibnin", 16], ["Toura", 8], ["Wadi jilo", 8], ["Zrarieh", 16]];
 function isPickup(){const r=document.querySelector("input[name=fMethod]:checked");return !!r&&r.value==="pickup"}
 function delInfo(){const pk=isPickup();if(pk)return {pickup:true,fee:0,city:null};
   const c=CITIES.find(x=>x[0]===($("#fCity")||{}).value);return c?{fee:c[1],city:c[0]}:{fee:null,city:null}}
