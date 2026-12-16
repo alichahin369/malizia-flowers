@@ -355,6 +355,8 @@ footer{background:var(--noir);color:var(--ivory);padding:110px 0 30px;margin-top
 .qty span{min-width:22px;text-align:center}
 .mrow .btn{flex:1;justify-content:center}
 .perks{display:flex;gap:18px;margin-top:18px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.tot.sm{font-size:.9rem;opacity:.85}.tot.sm b{font-size:1rem}
+#fCity{width:100%}
 .perks span::before{content:"✿ ";color:var(--crimson)}
 .carebox.pre{background:#fbeef0;border:1px solid rgba(192,108,123,.35);color:var(--ink)}
 .pretag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--crimson);color:#fff;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;vertical-align:middle}
@@ -684,7 +686,7 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
     <div class="steps">
       <div class="step rv"><div class="n">01</div><h4>Choose your blooms</h4><p>Browse the collection, pick a size, and add it to your bag. Mix bouquets and plants freely.</p></div>
       <div class="step rv"><div class="n">02</div><h4>Write the card</h4><p>Add the recipient, the delivery date and time you prefer, and the message you want them to read.</p></div>
-      <div class="step rv"><div class="n">03</div><h4>Delivered the same day</h4><p>Place your order and it goes straight to Malizia. Order today and we deliver today — we confirm the delivery fee and payment with you on WhatsApp.</p></div>
+      <div class="step rv"><div class="n">03</div><h4>Delivered the same day</h4><p>Place your order and it goes straight to Malizia. Order today and we deliver today — the delivery fee for your city is shown at checkout.</p></div>
     </div>
   </div>
 </section>
@@ -756,7 +758,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
         <label>Recipient<input id="fTo" placeholder="Their name"></label>
         <label>Their phone<input id="fPhone" type="tel" autocomplete="off" placeholder="+…"></label>
       </div>
-      <label>Delivery address<input id="fAddr" placeholder="Area, street, building, floor"></label>
+      <label id="cityWrap">City / area<select id="fCity"><option value="">Choose your city…</option></select></label>
+      <label id="addrWrap">Address<input id="fAddr" placeholder="Street, building, floor, nearby landmark"></label>
       <div class="two">
         <label>Date<input id="fDate" type="date"></label>
         <label>Time<select id="fTime"><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–8)</option><option>Pick up from the shop</option></select></label>
@@ -774,8 +777,10 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
       </div>
     </form>
         <div class="dfoot" id="dfoot">
-          <div class="tot"><span>Subtotal</span><b id="sub">$0</b></div>
-          <div class="dnote">Nothing to pay now — Malizia confirms your order and delivery fee, then you pay by cash or Whish.</div>
+          <div class="tot sm"><span>Subtotal</span><b id="sub">$0</b></div>
+          <div class="tot sm"><span id="delLbl">Delivery</span><b id="delFee">Choose city</b></div>
+          <div class="tot"><span>Total</span><b id="grand">$0</b></div>
+          <div class="dnote">Nothing to pay now — you pay by cash on delivery or Whish.</div>
           <div class="err" id="err"></div>
           <button class="btn fill" id="placeOrder" style="width:100%;justify-content:center">Place order</button>
         </div>
@@ -793,8 +798,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1795773292"></script>
-<script src="catalog.js?v=1795773292"></script>
+<script src="config.js?v=1797435822"></script>
+<script src="catalog.js?v=1797435822"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -930,15 +935,24 @@ function addToBag(id,vi,q){
   const bb=$("#bagBtn"); bb.classList.remove("bump"); void bb.offsetWidth; bb.classList.add("bump");
   if(!p.cat.includes("addons")&&!hasBalloons()&&!upsellShown){upsellShown=true;setTimeout(openUpsell,650);}
 }
+const CITIES=[["Sour", 3], ["3amriyye", 10], ["Abbasieh", 7], ["Abo Al Aswad", 15], ["Ain B3al", 6], ["Aiteet", 8], ["Ansar", 20], ["Ansariyyeh", 20], ["Batolay", 8], ["Bazourieh", 6], ["Bedyas", 9], ["Borghliyye", 7], ["Borj Al Chemali", 6], ["Borj Rahhal", 8], ["Bus", 5], ["Der Anoun Al Naher", 9], ["Der Anoun Ras Al Ain", 6], ["Ezzeieh", 6], ["Hallousieh", 12], ["Hanaway", 8], ["Haris", 20], ["Hinniyih", 10], ["Housh", 5], ["Isma3iyyeh", 8], ["Jinnata", 10], ["Jwaya", 12], ["Kadmous", 8], ["Kafra", 15], ["Knayseh", 7], ["Ma3rakeh", 9], ["Ma3roub", 12], ["Mafra2 Ma3raki", 5], ["Masaken", 5], ["Matariah", 10], ["Qana", 8], ["Qasmiyyeh", 10], ["Qolailah", 9], ["Rashidieh", 4], ["Rmadieh", 8], ["Saida", 30], ["Sak Sakiyi", 20], ["Sarafand", 20], ["Seddiqine", 10], ["Sh3ayteyyeh", 7], ["Shabriha", 5], ["Sharnay", 7], ["Shhabeyyeh", 14], ["Srifa", 16], ["Ter Debba", 8], ["Tibnin", 16], ["Toura", 8], ["Wadi jilo", 8], ["Zrarieh", 16]];
+function delInfo(){const pk=$("#fTime")&&$("#fTime").value==="Pick up from the shop";if(pk)return {pickup:true,fee:0,city:null};
+  const c=CITIES.find(x=>x[0]===($("#fCity")||{}).value);return c?{fee:c[1],city:c[0]}:{fee:null,city:null}}
+function renderTotals(){if(!$("#grand"))return;const sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0),plus=bag.some(l=>byId[l.id].v[l.vi].from)?"+":"",d=delInfo();
+  $("#delLbl").textContent=d.city?`Delivery · ${d.city}`:"Delivery";$("#delFee").textContent=d.pickup?"Free — pickup":d.fee==null?"Choose city":fmt(d.fee);
+  $("#grand").textContent=fmt(sub+(d.fee||0))+plus+(d.fee==null&&!d.pickup?" + delivery":"");
+  $("#cityWrap").style.display=$("#addrWrap").style.display=d.pickup?"none":""}
 function renderBag(){
   if(typeof syncDate==="function")syncDate();
+$("#fCity").insertAdjacentHTML("beforeend",CITIES.map(c=>`<option value="${c[0]}">${c[0]} — ${fmt(c[1])}</option>`).join(""));
+$("#fCity").addEventListener("change",()=>{$("#err").textContent="";renderTotals()});$("#fTime").addEventListener("change",renderTotals);renderTotals();
   const pre=bag.some(l=>byId[l.id]&&byId[l.id].preorder),st=document.getElementById("sameTxt");
   if(st)st.innerHTML=pre?"<b>Your bag includes a pre-order cake.</b> Cakes need at least 24 hours’ notice, so the earliest delivery date is tomorrow.":"<b>Same-day delivery</b> — order today, delivered today.";
   setTimeout(()=>$("#drawer").classList.toggle("isempty",!bag.length),0);
   renderAddon();
   const n=bag.reduce((a,l)=>a+l.q,0), sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0);
   $("#bagCount").textContent=n; $("#dCount").textContent=n?n:"";
-  $("#sub").textContent=fmt(sub)+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":"");
+  $("#sub").textContent=fmt(sub)+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":"");renderTotals();
   $("#dfoot").style.display=n?"block":"none"; $("#oform").style.display=n?"grid":"none";
   $("#lines").innerHTML = n? bag.map((l,i)=>{const p=byId[l.id],v=p.v[l.vi];return `<div class="bline"><div class="th"><img src="${src(v.img||p.img)}" alt=""></div><div><b>${p.name}</b>${p.preorder?'<span class="pretag">Pre-order</span>':""}<small>${p.v.length>1?v.l:p.sub}${v.from?" · from":""}</small><div class="lq"><button data-dq="${i}" aria-label="Less">−</button>${l.q}<button data-iq="${i}" aria-label="More">+</button><button class="rm" data-rm="${i}">Remove</button></div></div><div class="lp">${fmt(v.p*l.q)}</div></div>`}).join("")
    : `<div class="dempty"><div class="serif">Your bag is empty</div><p>But someone out there deserves flowers.</p><a href="#shop" class="btn dark" style="margin-top:22px" id="emptyShop">Start shopping</a></div>`;
@@ -999,15 +1013,17 @@ function orderText(){
   const lines=bag.map(l=>{const p=byId[l.id],v=p.v[l.vi];return `• ${l.q} × ${p.name}${p.v.length>1?" ("+v.l+")":""} — ${v.from?"from ":""}${fmt(v.p*l.q)}`});
   const sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0);
   let t=`Hello Malizia! 🌹 I'd like to place an order:\n\n${lines.join("\n")}\n\nSubtotal: ${fmt(sub)}${bag.some(l=>byId[l.id].v[l.vi].from)?"+":""}\n`;
-  t+=`\nFrom: ${g("#fFrom")||"-"}${$("#fAnon").checked?" (send anonymously)":""}\nTo: ${g("#fTo")||"-"}${g("#fPhone")?" ("+g("#fPhone")+")":""}\nAddress: ${g("#fAddr")||"-"}\nDelivery: ${g("#fDate")||"-"}, ${$("#fTime").value}\n`;
+  t+=`\nFrom: ${g("#fFrom")||"-"}${$("#fAnon").checked?" (send anonymously)":""}\nTo: ${g("#fTo")||"-"}${g("#fPhone")?" ("+g("#fPhone")+")":""}\nAddress: ${$("#fCity").value?$("#fCity").value+", ":""}${g("#fAddr")||"-"}\nDelivery: ${g("#fDate")||"-"}, ${$("#fTime").value}\n`;
   if($("#fCard").checked&&g("#fMsg")) t+=`\nGreeting card:\n“${g("#fMsg")}”\n`; else t+=`\nNo greeting card\n`;
-  t+=`\nPayment: ${(document.querySelector('input[name=fPay]:checked')||{}).value||"Cash on delivery"}\nPlease confirm the delivery fee. Thank you!`;
+  {const d=delInfo();t+=`Delivery fee: ${d.pickup?"pickup":d.fee==null?"-":fmt(d.fee)}\nTotal: ${fmt(sub+(d.fee||0))}\n`}
+  t+=`\nPayment: ${(document.querySelector('input[name=fPay]:checked')||{}).value||"Cash on delivery"}\nThank you!`;
   return t;
 }
 function validate(){
   const g=id=>$(id).value.trim(), miss=[];
   if(!g("#fFrom"))miss.push("your name");
   if(g("#fCustPhone").replace(/[^\d]/g,"").length<7)miss.push("your phone number");
+  if($("#fTime").value!=="Pick up from the shop"&&!$("#fCity").value)miss.push("your city");
   if($("#fTime").value!=="Pick up from the shop"&&!g("#fAddr"))miss.push("the delivery address");
   if(!$("#fDate").value)miss.push("a delivery date");
   else if($("#fDate").value<minDate()){syncDate();$("#err").textContent="Cakes need at least 24 hours’ notice — the earliest delivery date is "+$("#fDate").value+".";return}
@@ -1024,11 +1040,11 @@ $("#placeOrder").addEventListener("click",async()=>{
     const ref="M"+Date.now().toString(36).toUpperCase().slice(-6);
     const sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0);
     const itemsTxt=bag.map(l=>{const p=byId[l.id],v=p.v[l.vi];return `${l.q} × ${p.name}${p.preorder?" [PRE-ORDER]":""}${p.v.length>1?" ("+v.l+")":""} — ${v.from?"from ":""}${fmt(v.p*l.q)}`}).join("\n");
-    const payload={_subject:`New order ${ref}${bag.some(l=>byId[l.id].preorder)?" (PRE-ORDER CAKE)":""}${order.anonymous?" (ANONYMOUS)":""} — ${order.customer_name} — ${fmt(sub)} — ${order.payment==="Whish Money"?"Whish":"Cash"}`,_template:"table",_captcha:"false",
-      "Order":ref,"Anonymous":order.anonymous?"YES — do NOT tell the recipient who sent it":"No","Items":itemsTxt,"Subtotal":fmt(sub)+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":""),
+    const payload={_subject:`New order ${ref}${bag.some(l=>byId[l.id].preorder)?" (PRE-ORDER CAKE)":""}${order.anonymous?" (ANONYMOUS)":""} — ${order.customer_name} — ${fmt(sub+(pickup?0:(delInfo().fee||0)))} — ${order.payment==="Whish Money"?"Whish":"Cash"}`,_template:"table",_captcha:"false",
+      "Order":ref,"Anonymous":order.anonymous?"YES — do NOT tell the recipient who sent it":"No","Items":itemsTxt,"Subtotal":fmt(sub)+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":""),"Delivery fee":pickup?"Pickup — free":fmt(delInfo().fee||0),"TOTAL":fmt(sub+(pickup?0:(delInfo().fee||0)))+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":""),
       "Payment":order.payment,"Customer name":order.customer_name,"Customer phone":order.customer_phone,
       "Recipient":order.recipient_name,"Recipient phone":order.recipient_phone||"-",
-      "Delivery":pickup?"Pick up from the shop":order.address,"Date":order.delivery_date,"Time":order.delivery_slot,
+      "City":pickup?"-":$("#fCity").value,"Delivery":pickup?"Pick up from the shop":order.address,"Date":order.delivery_date,"Time":order.delivery_slot,
       "Greeting card":order.card_message||"No card"};
     await sendOrderEmail(payload);
     const r={ref};
