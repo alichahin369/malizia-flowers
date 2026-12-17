@@ -1,5 +1,4 @@
-/* Malizia catalog — names, photos, sizes and prices (from Malizia's price lists).
-   Live prices and sold-out flags come from the dashboard when the database is connected. */
+/* Malizia catalog — every product, photo, option and price shown on the site. Edit this file to add, change or remove products (see CLAUDE.md). */
 window.MALIZIA_CATALOG = [
  {id:"obsession",name:"Obsession",cat:["roses","gifts"],occ:["love","luxury"],sub:"Red roses · signature black box",desc:"A crowned dome of red roses rising from the black Malizia box, finished with a long champagne satin ribbon. Our most photographed gift.",img:"b11",cut:"b11-cut",v:[{l:"One size",p:250}],badge:"Signature"},
  {id:"crimson-heart",name:"The Crimson Heart",cat:["roses","gifts"],occ:["love","luxury"],sub:"Red roses shaped into a heart",desc:"Red roses set tightly into a heart and tied with a ribbon — the most direct way to say it.",img:"b10",cut:"b10-cut",v:[{l:"Small",p:100},{l:"Medium",p:150},{l:"Large",p:250}],vl:"Size",badge:"Bestseller"},
