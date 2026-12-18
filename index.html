@@ -874,8 +874,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1797589511"></script>
-<script src="catalog.js?v=1797589511"></script>
+<script src="config.js?v=1797597416"></script>
+<script src="catalog.js?v=1797597416"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -940,7 +940,7 @@ function renderGrid(){
   if(fCat==="bouquets") list=list.filter(p=>(p.cat.includes("roses")||p.cat.includes("mixed"))&&!p.cat.includes("gifts"));
   else if(fCat!=="all") list=list.filter(p=>p.cat.includes(fCat));
   if(fOcc) list=list.filter(p=>p.occ.includes(fOcc));
-  if(fSort==="feat"){const F=["malizia-white","sweeter","pink-heaven","white-roses","sweet-blooms","blushing-love","soft-petals","dreamy","blush-basket","big-bloom","joy","purple-heaven","baby-boy","white-eucalyptus"];const r=id=>{const i=F.indexOf(id);return i<0?99:i};list.sort((a,b)=>r(a.id)-r(b.id));}
+  if(fSort==="feat"){const F=["malizia-white","sweeter","pink-heaven","white-roses","sweet-blooms","blushing-love","soft-petals","dreamy","blush-basket","big-bloom","dolce-amore","joy","purple-heaven","baby-boy","white-eucalyptus"];const r=id=>{const i=F.indexOf(id);return i<0?99:i};list.sort((a,b)=>r(a.id)-r(b.id));}
   if(fSort==="low") list.sort((a,b)=>minP(a)-minP(b));
   if(fSort==="high") list.sort((a,b)=>minP(b)-minP(a));
   $("#grid").innerHTML=list.map(cardHTML).join("");
@@ -968,7 +968,7 @@ $("#yr").textContent=new Date().getFullYear();
 let mId=null,mVi=0,mQ=1,lastFocus=null;
 function openModal(id,vi){
   const p=byId[id]; if(!p)return; mId=id; mVi=vi??(p.def??0); mQ=1; lastFocus=document.activeElement;
-  $("#mKick").textContent = p.preorder?"Cakes · Pre-order only":p.cat.includes("addons")?"Add-on":p.cat.includes("plants")?"The Green Room":(p.cat.includes("gifts")?"Boxes & baskets":(p.cat.includes("roses")?"Roses":"Mixed bouquet"));
+  $("#mKick").textContent = p.preorder&&!p.cat.includes("gifts")?"Cakes · Pre-order only":p.preorder?"Flowers & cake · Pre-order only":p.cat.includes("addons")?"Add-on":p.cat.includes("plants")?"The Green Room":(p.cat.includes("gifts")?"Boxes & baskets":(p.cat.includes("roses")?"Roses":"Mixed bouquet"));
   $("#mTitle").textContent=p.name; $("#mDesc").textContent=p.desc;
   const multi=p.v.length>1; $("#mVarsWrap").style.display=multi?"block":"none";
   $("#mVarLabel").textContent=p.vl||"Size";
@@ -978,7 +978,7 @@ function openModal(id,vi){
   $("#modal").style.setProperty("--fullbg",p.bg||"#f4f4f4");
   $("#mVars").innerHTML=p.kind==="design"?p.v.map((v,i)=>`<button data-v="${i}" class="th" aria-label="${v.l}" title="${v.l}"><img src="${src(v.img)}" alt=""></button>`).join(""):p.kind==="color"?p.v.map((v,i)=>`<button data-v="${i}" class="sw" style="--c:${v.sw}" aria-label="${v.l}" title="${v.l}"></button>`).join(""):p.v.map((v,i)=>`<button data-v="${i}">${v.l}<small>${fmt(v.p)}${v.note?" · "+v.note:""}</small></button>`).join("");
   const care=$("#mCare"); care.style.display=(p.care||p.preorder)?"flex":"none"; care.classList.toggle("pre",!!p.preorder);
-  if(p.preorder) care.querySelector("span").innerHTML="<b>Pre-order only.</b> This cake is baked to order — please order <b>at least 24 hours in advance</b>. The earliest delivery is tomorrow.";
+  if(p.preorder) care.querySelector("span").innerHTML="<b>Pre-order only.</b> "+(p.cat.includes("gifts")?"This gift includes a cake that is":"This cake is")+" baked to order — please order <b>at least 24 hours in advance</b>. The earliest delivery is tomorrow.";
   else if(p.care) care.querySelector("span").textContent=(p.careGeneric?"Care tip: ":"Care: ")+p.care;
   $("#mPerks").innerHTML=p.preorder?"<span>Pre-order only</span><span>Baked to order</span><span>Free card message</span>":"<span>Hand-tied to order</span><span>Free card message</span><span>Same-day delivery</span>";
   updModal();
