@@ -874,8 +874,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1797605984"></script>
-<script src="catalog.js?v=1797605984"></script>
+<script src="config.js?v=1797606519"></script>
+<script src="catalog.js?v=1797606519"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -940,7 +940,7 @@ function renderGrid(){
   if(fCat==="bouquets") list=list.filter(p=>(p.cat.includes("roses")||p.cat.includes("mixed"))&&!p.cat.includes("gifts"));
   else if(fCat!=="all") list=list.filter(p=>p.cat.includes(fCat));
   if(fOcc) list=list.filter(p=>p.occ.includes(fOcc));
-  if(fSort==="feat"){const F=["malizia-white","sweeter","pink-heaven","white-roses","sweet-blooms","blushing-love","soft-petals","dreamy","blush-basket","big-bloom","dolce-amore","maison-noel","joy","purple-heaven","baby-boy","white-eucalyptus"];const r=id=>{const i=F.indexOf(id);return i<0?99:i};list.sort((a,b)=>r(a.id)-r(b.id));}
+  if(fSort==="feat"){const F=["malizia-white","sweeter","pink-heaven","white-roses","sweet-blooms","blushing-love","soft-petals","dreamy","blush-basket","big-bloom","dolce-amore","maison-noel","minuit-noel","joy","purple-heaven","baby-boy","white-eucalyptus"];const r=id=>{const i=F.indexOf(id);return i<0?99:i};list.sort((a,b)=>r(a.id)-r(b.id));}
   if(fSort==="low") list.sort((a,b)=>minP(a)-minP(b));
   if(fSort==="high") list.sort((a,b)=>minP(b)-minP(a));
   $("#grid").innerHTML=list.map(cardHTML).join("");
@@ -1263,7 +1263,7 @@ function go(){if(started)return;started=true;$("#loader").classList.add("done");
 setTimeout(go,1700);
 </script>
 <script>
-if(window.XMAS){(function(){const ids=["maison-noel","obsession","crimson-heart","classic-red","red-poinsettia","poinsettia","crimson-cloud","white-roses","mini-poinsettia"];
+if(window.XMAS){(function(){const ids=["maison-noel","minuit-noel","obsession","crimson-heart","classic-red","red-poinsettia","poinsettia","crimson-cloud","white-roses","mini-poinsettia"];
  const by={};window.MALIZIA_CATALOG.forEach(p=>by[p.id]=p);
  document.getElementById("xRow").innerHTML=ids.filter(i=>by[i]).map(i=>cardHTML(Object.assign({},by[i],{badge:null}))).join("").replace(/class="card rv/g,'class="card');
 })()}
