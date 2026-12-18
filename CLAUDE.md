@@ -58,6 +58,10 @@ Each product is one line in `window.MALIZIA_CATALOG`:
 - Menu items: Plants · Hand Bouquets · Cakes · Occasions (+ Search, Bag). Same-day delivery note under the hero buttons.
 - Everything must work well on phones first — most customers order from their phone.
 
+## Christmas edition (Dec 2026)
+- A classic Christmas home page (ivory/gold/burgundy hero + "The Christmas Edit" section) is built into `index.html` and switches itself off after **28 Dec 2026** (Beirut). The switch is `window.XMAS` at the top of `<head>`; everything Christmas is under `html.xmas-on`, the `#christmas` section and `if(window.XMAS)` scripts.
+- Preview either state with `?xmas=1` or `?xmas=0`. To end it early or extend it, change the date in that line. After the season it can be removed, but it does nothing once the date has passed.
+
 ## Test before publishing
 ```bash
 python3 -m http.server 8770 &      # then open http://localhost:8770 with Playwright/Chrome if available
