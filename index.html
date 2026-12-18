@@ -589,6 +589,17 @@ html.xmas-on .hero .grid{padding-bottom:60px}
  .xrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 0 10px}
  .xrow .card{flex:0 0 62%;scroll-snap-align:start}}
 
+/* Christmas palette across the whole site (only while Christmas is on) */
+html.xmas-on{--crimson:#7a1426;--rose:#9b2c3c;--gold:#c9a24e;--gold2:#b8914a;--ivory:#fffaf1;--cream:#f6ecdc;--blush:#f8efe0;--blush2:#ead9bd;--ink:#2e1a1d;--muted:#7d6b60;--lilac:#f3e8d6;--mint:#e7eadc;--peach:#f8ecd9}
+html.xmas-on .sig{background:linear-gradient(180deg,#fffaf1,#f4e9d6)}
+html.xmas-on .scard .ph,html.xmas-on .scard.light .ph{background:radial-gradient(circle at 50% 45%,#fffdf8,#efe2cb 75%)}
+html.xmas-on .filters{background:linear-gradient(var(--ivory) 80%,rgba(255,250,241,0))}
+html.xmas-on .green{background:linear-gradient(180deg,#eef0e4,#e2e7d6)}
+html.xmas-on .promise{background:linear-gradient(180deg,#f8efe0,#efe3cc)}
+html.xmas-on footer{background:linear-gradient(180deg,#f3e7d2,#ead9bd)}
+html.xmas-on .fbig{background:linear-gradient(180deg,#9b2c3c,rgba(122,20,38,.15));-webkit-background-clip:text;background-clip:text}
+html.xmas-on .occ-card{background:#f3e7d2!important;box-shadow:inset 0 0 0 1px rgba(184,145,74,.45)}
+html.xmas-on .occ-card:nth-child(even){background:#ebdcc0!important}
 /* Christmas pieces are hidden unless the Christmas edition is on (XMAS switch at the top of the page) */
 .xdeco,.xscript,.xstar,#christmas{display:none}
 html.xmas-on .xdeco,html.xmas-on .xstar,html.xmas-on .xscript,html.xmas-on #christmas{display:block}
