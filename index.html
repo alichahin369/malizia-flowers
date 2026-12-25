@@ -358,7 +358,7 @@ footer{background:var(--noir);color:var(--ivory);padding:110px 0 30px;margin-top
 .qty span{min-width:22px;text-align:center}
 .mrow .btn{flex:1;justify-content:center}
 .perks{display:flex;gap:18px;margin-top:18px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
-.meth{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meth label{display:block;cursor:pointer}.meth input{position:absolute;opacity:0}.meth span{display:block;border:1.5px solid rgba(192,108,123,.25);border-radius:14px;padding:12px 14px;background:#fff;text-transform:none;letter-spacing:0}.meth b{display:block;font-size:.95rem;color:var(--ink)}.meth small{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}.meth input:checked+span{border-color:var(--crimson);background:#fbeef0}
+#pickWrap{display:grid;gap:6px}.plbl{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}.meth{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meth label{display:block;cursor:pointer}.meth input{position:absolute;opacity:0}.meth span{display:block;border:1.5px solid rgba(192,108,123,.25);border-radius:14px;padding:12px 14px;background:#fff;text-transform:none;letter-spacing:0}.meth b{display:block;font-size:.95rem;color:var(--ink)}.meth small{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}.meth input:checked+span{border-color:var(--crimson);background:#fbeef0}
 .tot.sm{font-size:.9rem;opacity:.85}.tot.sm b{font-size:1rem}
 #fCity{width:100%}
 .perks span::before{content:"✿ ";color:var(--crimson)}
@@ -829,7 +829,7 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
       <div class="dright" id="dright">
     <form class="form" id="oform" onsubmit="return false">
       <h4>Delivery & card</h4>
-      <div class="meth"><label><input type="radio" name="fMethod" value="delivery" checked><span><b>Delivery</b><small>To any address on our list</small></span></label><label><input type="radio" name="fMethod" value="pickup"><span><b>Store pickup</b><small>Collect from Malizia — free</small></span></label></div>
+      <div class="meth"><label><input type="radio" name="fMethod" value="delivery" checked><span><b>Delivery</b><small>To any address on our list</small></span></label><label><input type="radio" name="fMethod" value="pickup"><span><b>Store pickup</b><small>Sour or Hosh — free</small></span></label></div>
       <div class="two">
         <label>Your name<input id="fFrom" autocomplete="name" placeholder="Who is it from?"></label>
         <label>Your phone<input id="fCustPhone" type="tel" autocomplete="tel" placeholder="WhatsApp number"></label>
@@ -838,6 +838,7 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
         <label>Recipient<input id="fTo" placeholder="Their name"></label>
         <label>Their phone<input id="fPhone" type="tel" autocomplete="off" placeholder="+…"></label>
       </div>
+      <div id="pickWrap" style="display:none"><span class="plbl">Pick up from</span><div class="meth"><label><input type="radio" name="fPick" value="Sour"><span><b>Sour</b><small>Our Sour shop</small></span></label><label><input type="radio" name="fPick" value="Hosh"><span><b>Hosh</b><small>Our Hosh shop</small></span></label></div></div>
       <label id="cityWrap">City / area<select id="fCity"><option value="">Choose your city…</option></select></label>
       <label id="addrWrap">Address<input id="fAddr" placeholder="Street, building, floor, nearby landmark"></label>
       <div class="two">
@@ -1012,17 +1013,18 @@ function addToBag(id,vi,q){
   if(!p.cat.includes("addons")&&!hasBalloons()&&!upsellShown){upsellShown=true;setTimeout(openUpsell,650);}
 }
 const CITIES=[["Sour", 3], ["3amriyye", 10], ["Abbasieh", 7], ["Abo Al Aswad", 15], ["Ain B3al", 6], ["Aiteet", 8], ["Ansar", 20], ["Ansariyyeh", 20], ["Batolay", 8], ["Bazourieh", 6], ["Bedyas", 9], ["Beirut", 60], ["Borghliyye", 7], ["Borj Al Chemali", 6], ["Borj Rahhal", 8], ["Bus", 5], ["Der Anoun Al Naher", 9], ["Der Anoun Ras Al Ain", 6], ["Ezzeieh", 6], ["Hallousieh", 12], ["Hanaway", 8], ["Haris", 20], ["Hinniyih", 10], ["Housh", 5], ["Isma3iyyeh", 8], ["Jinnata", 10], ["Jwaya", 12], ["Kadmous", 8], ["Kafra", 15], ["Knayseh", 7], ["Ma3rakeh", 9], ["Ma3roub", 12], ["Mafra2 Ma3raki", 5], ["Masaken", 5], ["Matariah", 10], ["Qana", 8], ["Qasmiyyeh", 10], ["Qolailah", 9], ["Rashidieh", 4], ["Rmadieh", 8], ["Saida", 30], ["Sak Sakiyi", 20], ["Sarafand", 20], ["Seddiqine", 10], ["Sh3ayteyyeh", 7], ["Shabriha", 5], ["Sharnay", 7], ["Shhabeyyeh", 14], ["Srifa", 16], ["Ter Debba", 8], ["Tibnin", 16], ["Toura", 8], ["Wadi jilo", 8], ["Zrarieh", 16]];
+function pickLoc(){const r=document.querySelector("input[name=fPick]:checked");return r?r.value:""}
 function isPickup(){const r=document.querySelector("input[name=fMethod]:checked");return !!r&&r.value==="pickup"}
 function delInfo(){const pk=isPickup();if(pk)return {pickup:true,fee:0,city:null};
   const c=CITIES.find(x=>x[0]===($("#fCity")||{}).value);return c?{fee:c[1],city:c[0]}:{fee:null,city:null}}
 function renderTotals(){if(!$("#grand"))return;const sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0),plus=bag.some(l=>byId[l.id].v[l.vi].from)?"+":"",d=delInfo();
   $("#delLbl").textContent=d.city?`Delivery · ${d.city}`:"Delivery";$("#delFee").textContent=d.pickup?"Free — pickup":d.fee==null?"Choose city":fmt(d.fee);
   $("#grand").textContent=fmt(sub+(d.fee||0))+plus+(d.fee==null&&!d.pickup?" + delivery":"");
-  $("#cityWrap").style.display=$("#addrWrap").style.display=d.pickup?"none":"";const ds=document.querySelector(".dsame");if(ds)ds.style.display=d.pickup&&!bag.some(l=>byId[l.id]&&byId[l.id].preorder)?"none":"";$("#payNote").textContent=d.pickup?"Nothing to pay now — pay in cash when you collect your order.":"Nothing to pay now — pay in cash when your order arrives."}
+  $("#cityWrap").style.display=$("#addrWrap").style.display=d.pickup?"none":"";$("#pickWrap").style.display=d.pickup?"":"none";const ds=document.querySelector(".dsame");if(ds)ds.style.display=d.pickup&&!bag.some(l=>byId[l.id]&&byId[l.id].preorder)?"none":"";$("#payNote").textContent=d.pickup?"Nothing to pay now — pay in cash when you collect your order.":"Nothing to pay now — pay in cash when your order arrives."}
 function renderBag(){
   if(typeof syncDate==="function")syncDate();
 $("#fCity").insertAdjacentHTML("beforeend",CITIES.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join(""));
-$("#fCity").addEventListener("change",()=>{$("#err").textContent="";renderTotals()});document.querySelectorAll("input[name=fMethod]").forEach(r=>r.addEventListener("change",()=>{$("#err").textContent="";renderTotals()}));renderTotals();
+$("#fCity").addEventListener("change",()=>{$("#err").textContent="";renderTotals()});document.querySelectorAll("input[name=fMethod],input[name=fPick]").forEach(r=>r.addEventListener("change",()=>{$("#err").textContent="";renderTotals()}));renderTotals();
   const pre=bag.some(l=>byId[l.id]&&byId[l.id].preorder),st=document.getElementById("sameTxt");
   if(st)st.innerHTML=pre?"<b>Your bag includes a pre-order cake.</b> Cakes need at least 24 hours’ notice, so the earliest delivery date is tomorrow.":"<b>Same-day delivery</b> — order today, delivered today.";
   setTimeout(()=>$("#drawer").classList.toggle("isempty",!bag.length),0);
@@ -1090,7 +1092,7 @@ function orderText(){
   const lines=bag.map(l=>{const p=byId[l.id],v=p.v[l.vi];return `• ${l.q} × ${p.name}${p.v.length>1?" ("+v.l+")":""} — ${v.from?"from ":""}${fmt(v.p*l.q)}`});
   const sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0);
   let t=`Hello Malizia! 🌹 I'd like to place an order:\n\n${lines.join("\n")}\n\nSubtotal: ${fmt(sub)}${bag.some(l=>byId[l.id].v[l.vi].from)?"+":""}\n`;
-  t+=`\nFrom: ${g("#fFrom")||"-"}${$("#fAnon").checked?" (send anonymously)":""}\nTo: ${g("#fTo")||"-"}${g("#fPhone")?" ("+g("#fPhone")+")":""}\nAddress: ${$("#fCity").value?$("#fCity").value+", ":""}${g("#fAddr")||"-"}\nDelivery: ${g("#fDate")||"-"}, ${$("#fTime").value}\n`;
+  t+=`\nFrom: ${g("#fFrom")||"-"}${$("#fAnon").checked?" (send anonymously)":""}\nTo: ${g("#fTo")||"-"}${g("#fPhone")?" ("+g("#fPhone")+")":""}${isPickup()?`\nPickup: Malizia ${pickLoc()||"-"}`:`\nAddress: ${$("#fCity").value?$("#fCity").value+", ":""}${g("#fAddr")||"-"}`}\nDelivery: ${g("#fDate")||"-"}, ${$("#fTime").value}\n`;
   if($("#fCard").checked&&g("#fMsg")) t+=`\nGreeting card:\n“${g("#fMsg")}”\n`; else t+=`\nNo greeting card\n`;
   {const d=delInfo();t+=`Delivery fee: ${d.pickup?"pickup":d.fee==null?"-":fmt(d.fee)}\nTotal: ${fmt(sub+(d.fee||0))}\n`}
   t+=`\nPayment: ${isPickup()?"Cash at pickup":"Cash on delivery"}\nThank you!`;
@@ -1100,6 +1102,7 @@ function validate(){
   const g=id=>$(id).value.trim(), miss=[];
   if(!g("#fFrom"))miss.push("your name");
   if(g("#fCustPhone").replace(/[^\d]/g,"").length<7)miss.push("your phone number");
+  if(isPickup()&&!pickLoc())miss.push("the shop to pick up from (Sour or Hosh)");
   if(!isPickup()&&!$("#fCity").value)miss.push("your city");
   if(!isPickup()&&!g("#fAddr"))miss.push("the delivery address");
   if(!$("#fDate").value)miss.push("a delivery date");
@@ -1117,11 +1120,11 @@ $("#placeOrder").addEventListener("click",async()=>{
     const ref="M"+Date.now().toString(36).toUpperCase().slice(-6);
     const sub=bag.reduce((a,l)=>a+byId[l.id].v[l.vi].p*l.q,0);
     const itemsTxt=bag.map(l=>{const p=byId[l.id],v=p.v[l.vi];return `${l.q} × ${p.name}${p.preorder?" [PRE-ORDER]":""}${p.v.length>1?" ("+v.l+")":""} — ${v.from?"from ":""}${fmt(v.p*l.q)}`}).join("\n");
-    const payload={_subject:`New order ${ref}${bag.some(l=>byId[l.id].preorder)?" (PRE-ORDER CAKE)":""}${order.anonymous?" (ANONYMOUS)":""} — ${order.customer_name} — ${fmt(sub+(pickup?0:(delInfo().fee||0)))} — ${pickup?"PICKUP":"Delivery"}`,_template:"table",_captcha:"false",
+    const payload={_subject:`New order ${ref}${bag.some(l=>byId[l.id].preorder)?" (PRE-ORDER CAKE)":""}${order.anonymous?" (ANONYMOUS)":""} — ${order.customer_name} — ${fmt(sub+(pickup?0:(delInfo().fee||0)))} — ${pickup?"PICKUP "+pickLoc().toUpperCase():"Delivery"}`,_template:"table",_captcha:"false",
       "Order":ref,"Anonymous":order.anonymous?"YES — do NOT tell the recipient who sent it":"No","Items":itemsTxt,"Subtotal":fmt(sub)+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":""),"Delivery fee":pickup?"Pickup — free":fmt(delInfo().fee||0),"TOTAL":fmt(sub+(pickup?0:(delInfo().fee||0)))+(bag.some(l=>byId[l.id].v[l.vi].from)?"+":""),
       "Payment":order.payment,"Customer name":order.customer_name,"Customer phone":order.customer_phone,
       "Recipient":order.recipient_name,"Recipient phone":order.recipient_phone||"-",
-      "City":pickup?"-":$("#fCity").value,"Delivery":pickup?"Pick up from the shop":order.address,"Date":order.delivery_date,"Time":order.delivery_slot,
+      "City":pickup?"-":$("#fCity").value,"Delivery":pickup?"Pick up from Malizia "+pickLoc():order.address,"Date":order.delivery_date,"Time":order.delivery_slot,
       "Greeting card":order.card_message||"No card"};
     await sendOrderEmail(payload);
     const r={ref};
@@ -1130,7 +1133,7 @@ $("#placeOrder").addEventListener("click",async()=>{
     $("#fMsg").value="";$("#fCC").textContent="0";
     $("#lines").classList.add("hide");$("#oform").style.display="none";$("#dfoot").style.display="none";
     const d=$("#done");d.classList.remove("hide");$("#drawer").classList.add("isdone");$(".dbody").scrollTop=0;
-    d.innerHTML=`<div class="ok"><img src="img/emblem-gold.png" alt="" style="width:46px"></div><h4>Thank you, ${esc(order.customer_name.split(" ")[0])}!</h4><p>Your order is with Malizia.</p><p>${order.payment==="Cash at pickup"?"We’ll message you when it’s ready to collect. Payment is cash at pickup.":"We’ll call or message you to confirm delivery. Payment is cash on delivery."}</p>
+    d.innerHTML=`<div class="ok"><img src="img/emblem-gold.png" alt="" style="width:46px"></div><h4>Thank you, ${esc(order.customer_name.split(" ")[0])}!</h4><p>Your order is with Malizia.</p><p>${order.payment==="Cash at pickup"?`We’ll message you when it’s ready to collect from our ${esc(pickLoc())} shop. Payment is cash at pickup.`:"We’ll call or message you to confirm delivery. Payment is cash on delivery."}</p>
       <div class="ref">ORDER ${r.ref}</div>
       ${WHATSAPP_NUMBER?`<a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}" target="_blank" rel="noopener">Message Malizia on WhatsApp</a>`:""}
       <button class="btn line" id="doneBtn" style="border-color:var(--ink)">Continue shopping</button>`;
