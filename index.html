@@ -421,6 +421,7 @@ footer{background:var(--noir);color:var(--ivory);padding:110px 0 30px;margin-top
 .done .btn{width:100%;justify-content:center;margin-top:10px}
 .badge.out{background:var(--ink)!important;color:#fff}
 .card.soldout .ph img{opacity:.5}
+#mVars button.so{opacity:.45;text-decoration:line-through}#mVars button.so small{text-decoration:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* toast */
@@ -875,8 +876,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1798804823"></script>
-<script src="catalog.js?v=1798804823"></script>
+<script src="config.js?v=1798806625"></script>
+<script src="catalog.js?v=1798806625"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -889,7 +890,8 @@ const IG = "maliziaflowers";
 /* ===================== CATALOG (from Malizia's price lists) ===================== */
 const P = window.MALIZIA_CATALOG.filter(p=>!p.archived); // archived:true in catalog.js hides an item (kept for next season)
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
-const minP = p => Math.min(...p.v.map(v=>v.p));
+const avail = p => {const a=p.v.filter(v=>!v.off);return a.length?a:p.v}; // v.off = that size is sold out
+const minP = p => Math.min(...avail(p).map(v=>v.p));
 const fmt = n => "$"+n.toLocaleString("en-US");
 const priceLabel = p => { const m=minP(p), same=p.v.every(v=>v.p===p.v[0].p); return ((!same)||p.v[0].from) ? `<small>From</small>${fmt(m)}` : fmt(m); };
 const src = n => `img/${n}.webp`;
@@ -906,7 +908,7 @@ const CATS = [["all","All"],["bouquets","Hand bouquets"],["roses","Roses"],["pla
 
 /* ===================== STATE ===================== */
 let bag = [];
-try{ bag = JSON.parse(localStorage.getItem("malizia_bag")||"[]").filter(l=>byId[l.id]&&byId[l.id].v[l.vi]&&l.q>0); }catch(e){ bag=[]; }
+try{ bag = JSON.parse(localStorage.getItem("malizia_bag")||"[]").filter(l=>byId[l.id]&&byId[l.id].v[l.vi]&&!byId[l.id].v[l.vi].off&&l.q>0); }catch(e){ bag=[]; }
 const save = ()=>{ try{localStorage.setItem("malizia_bag",JSON.stringify(bag));}catch(e){} };
 let fCat="all", fOcc=null, fSort="feat";
 
@@ -968,7 +970,7 @@ $("#yr").textContent=new Date().getFullYear();
 /* ===================== MODAL ===================== */
 let mId=null,mVi=0,mQ=1,lastFocus=null;
 function openModal(id,vi){
-  const p=byId[id]; if(!p)return; mId=id; mVi=vi??(p.def??0); mQ=1; lastFocus=document.activeElement;
+  const p=byId[id]; if(!p)return; mId=id; mVi=vi??(p.def??0); if(p.v[mVi]&&p.v[mVi].off){const k=p.v.findIndex(v=>!v.off);if(k>=0)mVi=k} mQ=1; lastFocus=document.activeElement;
   $("#mKick").textContent = p.preorder&&!p.cat.includes("gifts")?"Cakes · Pre-order only":p.preorder?"Flowers & cake · Pre-order only":p.cat.includes("addons")?"Add-on":p.cat.includes("plants")?"The Green Room":(p.cat.includes("gifts")?"Boxes & baskets":(p.cat.includes("roses")?"Roses":"Mixed bouquet"));
   $("#mTitle").textContent=p.name; $("#mDesc").textContent=p.desc;
   const multi=p.v.length>1; $("#mVarsWrap").style.display=multi?"block":"none";
@@ -977,7 +979,7 @@ function openModal(id,vi){
   $("#mVars").classList.toggle("thumbs",p.kind==="design");
   $("#modal").classList.toggle("full",!!p.kind);
   $("#modal").style.setProperty("--fullbg",p.bg||"#f4f4f4");
-  $("#mVars").innerHTML=p.kind==="design"?p.v.map((v,i)=>`<button data-v="${i}" class="th" aria-label="${v.l}" title="${v.l}"><img src="${src(v.img)}" alt=""></button>`).join(""):p.kind==="color"?p.v.map((v,i)=>`<button data-v="${i}" class="sw" style="--c:${v.sw}" aria-label="${v.l}" title="${v.l}"></button>`).join(""):p.v.map((v,i)=>`<button data-v="${i}">${v.l}<small>${fmt(v.p)}${v.note?" · "+v.note:""}</small></button>`).join("");
+  $("#mVars").innerHTML=p.kind==="design"?p.v.map((v,i)=>`<button data-v="${i}" class="th" aria-label="${v.l}" title="${v.l}"><img src="${src(v.img)}" alt=""></button>`).join(""):p.kind==="color"?p.v.map((v,i)=>`<button data-v="${i}" class="sw" style="--c:${v.sw}" aria-label="${v.l}" title="${v.l}"></button>`).join(""):p.v.map((v,i)=>`<button data-v="${i}" class="${v.off?"so":""}">${v.l}<small>${v.off?"Sold out":fmt(v.p)+(v.note?" · "+v.note:"")}</small></button>`).join("");
   const care=$("#mCare"); care.style.display=(p.care||p.preorder)?"flex":"none"; care.classList.toggle("pre",!!p.preorder);
   if(p.preorder) care.querySelector("span").innerHTML="<b>Pre-order only.</b> "+(p.cat.includes("gifts")?"This gift includes a cake that is":"This cake is")+" baked to order — please order <b>at least 24 hours in advance</b>. The earliest delivery is tomorrow.";
   else if(p.care) care.querySelector("span").textContent=(p.careGeneric?"Care tip: ":"Care: ")+p.care;
@@ -993,7 +995,7 @@ function updModal(){
   $$("#mVars button").forEach((b,i)=>b.classList.toggle("on",i===mVi)); $("#qv").textContent=mQ;
   if(p.kind==="color")$("#mVarLabel").innerHTML=`Colour: <b>${v.l}</b>`;
   if(p.kind==="design")$("#mVarLabel").innerHTML=`Design: <b>${v.l}</b>`;
-  $("#mAdd").disabled=!!p.off; $("#mAdd").textContent=p.off?"Sold out":"Add to bag";
+  const out=!!(p.off||v.off); $("#mAdd").disabled=out; $("#mAdd").textContent=out?"Sold out":"Add to bag";
 }
 function closeModal(){$("#modal").classList.remove("on");if(!$("#drawer").classList.contains("on")){$("#veil").classList.remove("on");document.body.classList.remove("locked")} lastFocus&&lastFocus.focus&&lastFocus.focus();}
 $("#mVars").addEventListener("click",e=>{const b=e.target.closest("button");if(b){mVi=+b.dataset.v;updModal()}});
@@ -1003,7 +1005,7 @@ $("#mClose").onclick=closeModal;
 
 /* ===================== BAG ===================== */
 function addToBag(id,vi,q){
-  if(byId[id]&&byId[id].off)return;
+  if(byId[id]&&(byId[id].off||(byId[id].v[vi]&&byId[id].v[vi].off)))return;
   const ex=bag.find(l=>l.id===id&&l.vi===vi); if(ex)ex.q+=q; else bag.push({id,vi,q});
   save(); renderBag();
   const p=byId[id],v=p.v[vi];
