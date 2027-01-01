@@ -875,8 +875,8 @@ addEventListener("pageshow",e=>{if(e.persisted)window.scrollTo(0,0)});
 </div>
 <div class="toast" id="toast"><img id="tImg" alt=""><span id="tTxt"></span><button id="tView">View bag</button></div>
 
-<script src="config.js?v=1798722131"></script>
-<script src="catalog.js?v=1798722131"></script>
+<script src="config.js?v=1798804614"></script>
+<script src="catalog.js?v=1798804614"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -887,7 +887,7 @@ const WHATSAPP_NUMBER = ((window.MALIZIA_CONFIG||{}).whatsapp||"").replace(/[^\d
 const IG = "maliziaflowers";
 
 /* ===================== CATALOG (from Malizia's price lists) ===================== */
-const P = window.MALIZIA_CATALOG;
+const P = window.MALIZIA_CATALOG.filter(p=>!p.archived); // archived:true in catalog.js hides an item (kept for next season)
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 const minP = p => Math.min(...p.v.map(v=>v.p));
 const fmt = n => "$"+n.toLocaleString("en-US");
